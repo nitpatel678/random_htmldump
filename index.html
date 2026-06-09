@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Off Campus Placement Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">2027 batch tracker</p>
+          <h1>Off Campus Placement Drive</h1>
+          <p class="subtitle">
+            Companies, application portals, expected windows, hiring test info,
+            and exam patterns in one place.
+          </p>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span id="themeIcon">◐</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="stats-grid" aria-label="Placement summary">
+          <article>
+            <span id="totalCompanies">0</span>
+            <p>Companies</p>
+          </article>
+          <article>
+            <span id="openCompanies">0</span>
+            <p>Open / mostly open</p>
+          </article>
+          <article>
+            <span id="freeTests">0</span>
+            <p>Free hiring tests</p>
+          </article>
+        </section>
+
+        <section class="controls" aria-label="Search and filters">
+          <label class="search-box" for="searchInput">
+            <span>⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search company, portal, exam, pattern..."
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="segmented" role="group" aria-label="Filter companies">
+            <button class="active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="open">Open</button>
+            <button type="button" data-filter="free">Free test</button>
+            <button type="button" data-filter="paid">Paid / mixed</button>
+          </div>
+        </section>
+
+        <section class="list-header">
+          <div>
+            <h2>Company List</h2>
+            <p id="resultCount">Showing all companies</p>
+          </div>
+          <select id="sortSelect" aria-label="Sort companies">
+            <option value="company">Sort by company</option>
+            <option value="window">Sort by window</option>
+            <option value="program">Sort by program</option>
+          </select>
+        </section>
+
+        <section class="company-grid" id="companyGrid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <template id="companyCardTemplate">
+      <article class="company-card">
+        <div class="card-head">
+          <div>
+            <h3></h3>
+            <p class="program"></p>
+          </div>
+          <a class="portal-link" target="_blank" rel="noreferrer" title="Open portal">↗</a>
+        </div>
+        <dl>
+          <div>
+            <dt>Portal</dt>
+            <dd class="portal"></dd>
+          </div>
+          <div>
+            <dt>Expected window</dt>
+            <dd class="window"></dd>
+          </div>
+          <div>
+            <dt>College access</dt>
+            <dd class="access"></dd>
+          </div>
+          <div>
+            <dt>Hiring test</dt>
+            <dd class="test"></dd>
+          </div>
+          <div class="full">
+            <dt>Exam pattern</dt>
+            <dd class="exam"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
